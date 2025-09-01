@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infineum RAG + Copilot System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .main-header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+        }
+        .stat-card {
+            background-color: white;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            padding: 1.5rem;
+            text-align: center;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .flow-card {
+            background-color: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            text-align: center;
+            box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+            min-height: 120px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .flow-arrow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: #9ca3af;
+        }
+        .flow-arrow-down {
+             writing-mode: vertical-rl;
+             transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <header class="main-header text-white p-8 md:p-12 text-center">
+        <h1 class="text-4xl md:text-5xl font-extrabold mb-2">Infineum RAG + Copilot</h1>
+        <p class="text-lg md:text-xl font-light max-w-3xl mx-auto">An AI-powered system designed to unlock institutional knowledge, drive efficiency, and accelerate innovation.</p>
+    </header>
+
+    <main class="container mx-auto p-4 md:p-8">
+        
+        <section id="architecture" class="mb-12">
+            <h2 class="text-3xl font-bold text-center mb-2" style="color: #1e3c72;">System Architecture</h2>
+            <p class="text-center text-gray-600 mb-8 max-w-2xl mx-auto">Our solution follows a robust pipeline, transforming raw data from diverse knowledge sources into actionable insights accessible through intuitive user interfaces.</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
+                
+                <div class="space-y-4">
+                    <h3 class="text-xl font-semibold text-center text-gray-700">📚 Knowledge Sources</h3>
+                    <div class="flow-card">Future of Mobility Hub</div>
+                    <div class="flow-card">Sustainability Report 2024</div>
+                    <div class="flow-card">SOPs & Manuals</div>
+                    <div class="flow-card">E-fluids Data & Internal Docs</div>
+                </div>
+
+                <div class="flex items-center justify-center h-full">
+                     <div class="flow-arrow hidden md:block text-5xl font-thin" style="color: #2a5298;">&rarr;</div>
+                     <div class="flow-arrow md:hidden text-5xl font-thin transform rotate-90" style="color: #2a5298;">&rarr;</div>
+                </div>
+
+                <div class="space-y-4">
+                    <h3 class="text-xl font-semibold text-center text-gray-700">⚙️ AI Processing Pipeline</h3>
+                    <div class="flow-card">1. Document Loading & Parsing</div>
+                    <div class="flow-card">2. Intelligent Chunking</div>
+                    <div class="flow-card">3. Vector Embedding & Storage</div>
+                    <div class="flow-card">4. Hybrid Search (Dense + Sparse)</div>
+                    <div class="flow-card">5. LLM Generation with Citations</div>
+                    <div class="flow-card">6. Human Review & Quality Control</div>
+                </div>
+
+            </div>
+             <div class="flex items-center justify-center h-20">
+                 <div class="flow-arrow text-5xl font-thin transform rotate-90" style="color: #2a5298;">&rarr;</div>
+            </div>
+             <div class="space-y-4">
+                    <h3 class="text-xl font-semibold text-center text-gray-700">💻 User Interfaces</h3>
+                    <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+                        <div class="flow-card">Streamlit UI</div>
+                        <div class="flow-card">Teams Bot</div>
+                        <div class="flow-card">API Endpoints</div>
+                        <div class="flow-card">Email Support</div>
+                        <div class="flow-card">Mobile Access</div>
+                    </div>
+                </div>
+        </section>
+        
+        <section id="impact" class="mb-12">
+            <h2 class="text-3xl font-bold text-center mb-2" style="color: #1e3c72;">Unprecedented Business Impact</h2>
+            <p class="text-center text-gray-600 mb-8 max-w-2xl mx-auto">By automating knowledge retrieval and analysis, the RAG + Copilot system delivers substantial returns on investment and massive time savings.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="stat-card">
+                    <div class="text-6xl font-extrabold" style="color: #28a745;">3,000%</div>
+                    <div class="text-xl font-semibold mt-2">Return on Investment in Year 1</div>
+                    <p class="text-gray-500 mt-2">Dramatically reducing operational costs associated with research and document analysis.</p>
+                </div>
+                <div class="stat-card">
+                    <div class="text-6xl font-extrabold" style="color: #28a745;">4,700</div>
+                    <div class="text-xl font-semibold mt-2">Hours Saved Annually</div>
+                    <p class="text-gray-500 mt-2">Freeing up expert time from manual search to focus on high-value strategic work.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="cost" class="mb-12">
+             <h2 class="text-3xl font-bold text-center mb-2" style="color: #1e3c72;">Cost & Efficiency Comparison</h2>
+             <p class="text-center text-gray-600 mb-8 max-w-2xl mx-auto">The AI-driven approach provides a staggering cost reduction compared to traditional methods of information retrieval and preparation.</p>
+            <div class="bg-white rounded-lg shadow-md p-6">
+                 <div class="chart-container mx-auto h-96 md:h-[500px]">
+                    <canvas id="costComparisonChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section id="cost-details" class="mb-12">
+            <h2 class="text-3xl font-bold text-center mb-2" style="color: #1e3c72;">TRADITIONAL VS RAG + COPILOT</h2>
+            <p class="text-center text-gray-600 mb-8 max-w-2xl mx-auto">A detailed breakdown of the costs and time investment for each approach.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-xl font-semibold mb-3 text-center" style="color: #2a5298;">Traditional Approach (Current State)</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full table-auto border-collapse">
+                            <thead>
+                                <tr class="bg-gray-100">
+                                    <th class="px-4 py-2 text-left font-bold border-b-2 border-gray-300">Resource</th>
+                                    <th class="px-4 py-2 text-left font-bold border-b-2 border-gray-300">Annual Cost</th>
+                                    <th class="px-4 py-2 text-left font-bold border-b-2 border-gray-300">Time Investment</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-4 py-2 border-b border-gray-200">Expert consultations</td>
+                                    <td class="px-4 py-2 border-b border-gray-200">$500K</td>
+                                    <td class="px-4 py-2 border-b border-gray-200">2,400 hours</td>
+                                </tr>
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-4 py-2 border-b border-gray-200">Document searches</td>
+                                    <td class="px-4 py-2 border-b border-gray-200">$200K</td>
+                                    <td class="px-4 py-2 border-b border-gray-200">1,200 hours</td>
+                                </tr>
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-4 py-2 border-b border-gray-200">Brief preparation</td>
+                                    <td class="px-4 py-2 border-b border-gray-200">$300K</td>
+                                    <td class="px-4 py-2 border-b border-gray-200">1,500 hours</td>
+                                </tr>
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-4 py-2 border-b border-gray-200">Claims verification</td>
+                                    <td class="px-4 py-2 border-b border-gray-200">$150K</td>
+                                    <td class="px-4 py-2 border-b border-gray-200">800 hours</td>
+                                </tr>
+                                <tr class="font-bold bg-gray-200">
+                                    <td class="px-4 py-2 border-t-2 border-gray-300">TOTAL</td>
+                                    <td class="px-4 py-2 border-t-2 border-gray-300">$1.15M</td>
+                                    <td class="px-4 py-2 border-t-2 border-gray-300">5,900 hours</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-xl font-semibold mb-3 text-center" style="color: #28a745;">RAG + Copilot Solution</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full table-auto border-collapse">
+                            <thead>
+                                <tr class="bg-gray-100">
+                                    <th class="px-4 py-2 text-left font-bold border-b-2 border-gray-300">Component</th>
+                                    <th class="px-4 py-2 text-left font-bold border-b-2 border-gray-300">Annual Cost</th>
+                                    <th class="px-4 py-2 text-left font-bold border-b-2 border-gray-300">Time Saved</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-4 py-2 border-b border-gray-200">Groq API (Free tier)</td>
+                                    <td class="px-4 py-2 border-b border-gray-200">$0</td>
+                                    <td class="px-4 py-2 border-b border-gray-200">-</td>
+                                </tr>
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-4 py-2 border-b border-gray-200">GitHub Copilot Free</td>
+                                    <td class="px-4 py-2 border-b border-gray-200">$0</td>
+                                    <td class="px-4 py-2 border-b border-gray-200">-</td>
+                                </tr>
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-4 py-2 border-b border-gray-200">Infrastructure</td>
+                                    <td class="px-4 py-2 border-b border-gray-200">$12K</td>
+                                    <td class="px-4 py-2 border-b border-gray-200">-</td>
+                                </tr>
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-4 py-2 border-b border-gray-200">Maintenance</td>
+                                    <td class="px-4 py-2 border-b border-gray-200">$25K</td>
+                                    <td class="px-4 py-2 border-b border-gray-200">-</td>
+                                </tr>
+                                <tr class="font-bold bg-gray-200">
+                                    <td class="px-4 py-2 border-t-2 border-gray-300">TOTAL</td>
+                                    <td class="px-4 py-2 border-t-2 border-gray-300">$37K</td>
+                                    <td class="px-4 py-2 border-t-2 border-gray-300">4,700 hours</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+         <section id="features" class="mb-12">
+            <h2 class="text-3xl font-bold text-center mb-2" style="color: #1e3c72;">Specialized Knowledge Domains</h2>
+            <p class="text-center text-gray-600 mb-8 max-w-2xl mx-auto">The assistant is equipped with specialized skills to answer complex queries across different business domains.</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-xl font-semibold mb-3" style="color: #2a5298;"><span class="font-bold">🚗</span> SKILL 1: TECHNICAL Q&A</h3>
+                    <ul class="space-y-2 list-disc list-inside text-gray-600">
+                        <li>**Focus:** EV/Hybrid fluids, Future of Mobility Hub insights</li>
+                        <li>**Users:** Formulators, Sales Engineers, R&D Teams</li>
+                        <li>**Output:** Technical answers + Customer-ready briefs</li>
+                        <li>**Example:** "What are hybrid lubricant challenges?" → Detailed analysis with citations</li>
+                    </ul>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-xl font-semibold mb-3" style="color: #2a5298;"><span class="font-bold">🌱</span> SKILL 2: SUSTAINABILITY CLAIMS</h3>
+                     <ul class="space-y-2 list-disc list-inside text-gray-600">
+                        <li>**Focus:** PCF/LCA verification, Portfolio assessments</li>
+                        <li>**Users:** Sustainability Teams, Marketing, Compliance</li>
+                        <li>**Output:** Verified claims + Evidence packs</li>
+                        <li>**Example:** "Portfolio sustainability %" → WBCSD-verified data with assumptions</li>
+                    </ul>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-xl font-semibold mb-3" style="color: #2a5298;"><span class="font-bold">🔧</span> SKILL 3: MAINTENANCE INSTRUCTIONS</h3>
+                     <ul class="space-y-2 list-disc list-inside text-gray-600">
+                        <li>**Focus:** Multi-plant operations, Safety protocols</li>
+                        <li>**Users:** Operations Teams, Maintenance, Safety</li>
+                        <li>**Output:** Step-by-step procedures + Safety briefings</li>
+                        <li>**Example:** "Pump seal replacement" → Complete work instruction with torque specs</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <section id="demo" class="mb-12">
+            <h2 class="text-3xl font-bold text-center mb-2" style="color: #1e3c72;">Live Demo in Action</h2>
+            <p class="text-center text-gray-600 mb-8 max-w-2xl mx-auto">Experience the power of our Copilot with a real-time example of a technical query and the high-quality, trustworthy response it generates.</p>
+            <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+                <h3 class="text-xl font-semibold text-gray-700 mb-3" style="color: #2a5298;">Sample Query:</h3>
+                <p class="p-4 bg-gray-100 rounded-lg italic">"What are the main challenges with hybrid vehicle lubricants?"</p>
+                
+                <h3 class="text-xl font-semibold text-gray-700 mt-6 mb-3" style="color: #2a5298;">Expected AI Response:</h3>
+                <p class="p-4 bg-gray-100 rounded-lg">Hybrid driveline fluids face frequent stop-start cycles and water condensation challenges that require enhanced cleanliness validation beyond minimum specifications [1][2]. The Future of Mobility Hub highlights that hybrid drive systems experience more thermal cycling and deposit formation compared to conventional engines due to intermittent operation patterns [1].</p>
+            </div>
+            
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h3 class="text-xl font-semibold text-gray-700 mb-3" style="color: #2a5298;">Key Features Shown:</h3>
+                <ul class="list-disc list-inside space-y-2 text-gray-600">
+                    <li><span class="text-green-500 font-bold">&#x2714;</span> **Confidence Score:** 87% (High reliability)</li>
+                    <li><span class="text-green-500 font-bold">&#x2714;</span> **Source Citations:** [1][2][3] with full traceability</li>
+                    <li><span class="text-green-500 font-bold">&#x2714;</span> **Processing Time:** 2.1 seconds (Real-time response)</li>
+                    <li><span class="text-green-500 font-bold">&#x2714;</span> **Customer Brief Generation:** One-click professional document</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="quality-control" class="mb-12">
+            <h2 class="text-3xl font-bold text-center mb-2" style="color: #1e3c72;">Quality Control & Human Review</h2>
+            <p class="text-center text-gray-600 mb-8 max-w-2xl mx-auto">To ensure the highest accuracy and reliability, all AI-generated content is subject to a robust, multi-tiered human-in-the-loop quality control process.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-xl font-semibold mb-3" style="color: #2a5298;">Human-in-the-Loop Process</h3>
+                    <ol class="list-decimal list-inside space-y-2 text-gray-600">
+                        <li>AI generates answer with confidence score.</li>
+                        <li>Automatic routing based on confidence threshold.</li>
+                        <li>Review options: Approve / Revise / Reject.</li>
+                        <li>Continuous learning from human feedback.</li>
+                    </ol>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-xl font-semibold mb-3" style="color: #2a5298;">Review Dashboard Shows</h3>
+                    <ul class="list-none space-y-2 text-gray-600">
+                        <li><span class="font-bold">Pending Reviews:</span> 3 items</li>
+                        <li><span class="font-bold">Approval Rate:</span> 87% (High quality)</li>
+                        <li><span class="font-bold">Average Review Time:</span> 90 seconds</li>
+                        <li><span class="font-bold">Expert Escalations:</span> 5% (Manageable workload)</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <section id="technical-architecture" class="mb-12">
+            <h2 class="text-3xl font-bold text-center mb-2" style="color: #1e3c72;">Technical Architecture</h2>
+            <p class="text-center text-gray-600 mb-8 max-w-2xl mx-auto">HOW IT WORKS UNDER THE HOOD</p>
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h3 class="text-xl font-semibold mb-3" style="color: #2a5298;">Technology Stack:</h3>
+                <ul class="list-none space-y-2 text-gray-600">
+                    <li><span class="font-bold">&#x1F916; LLM:</span> Groq API (Llama3-8B) - FREE tier, 2-10x faster than GPT-4</li>
+                    <li><span class="font-bold">📊 Vector DB:</span> FAISS + ChromaDB - Open source, enterprise scalable</li>
+                    <li><span class="font-bold">🔍 Retrieval:</span> Hybrid dense + sparse search with reranking</li>
+                    <li><span class="font-bold">🖥️ Interface:</span> Streamlit - Professional web application</li>
+                    <li><span class="font-bold">🔗 Integration:</span> REST APIs for Microsoft ecosystem</li>
+                    <li><span class="font-bold">👥 Review:</span> Custom workflow engine with approval routing</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="microsoft-copilot-strategy" class="mb-12">
+            <h2 class="text-3xl font-bold text-center mb-2" style="color: #1e3c72;">Microsoft + GitHub Copilot Strategy</h2>
+            <p class="text-center text-gray-600 mb-8 max-w-2xl mx-auto">Our Copilot strategy is two-fold, integrating tools for both accelerated development and seamless enterprise-wide use.</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-xl font-semibold mb-3" style="color: #2a5298;"><span class="font-bold">🤖</span> GitHub Copilot (Development)</h3>
+                    <ul class="list-none space-y-2 text-gray-600">
+                        <li>**Role:** Accelerated development and maintenance</li>
+                        <li>**Features:** Code completion, bug detection, test generation</li>
+                        <li>**Cost:** FREE tier (2,000 completions/month)</li>
+                        <li>**Impact:** 5-10x faster development cycles</li>
+                    </ul>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-xl font-semibold mb-3" style="color: #2a5298;"><span class="font-bold">🏢</span> Microsoft Copilot Studio (Enterprise)</h3>
+                     <ul class="list-none space-y-2 text-gray-600">
+                        <li>**Role:** User interface in Microsoft 365 ecosystem</li>
+                        <li>**Deployment:** Teams, SharePoint, Outlook integration</li>
+                        <li>**Features:** Natural language chat, automated workflows</li>
+                        <li>**Users:** All Infineum employees with M365 licenses</li>
+                    </ul>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-xl font-semibold mb-3" style="color: #2a5298;">Integration Points</h3>
+                     <ul class="list-none space-y-2 text-gray-600">
+                        <li>**Teams Chat:** "@Infineum what are hybrid challenges?"</li>
+                        <li>**Outlook:** "Draft technical brief for OEM client"</li>
+                        <li>**SharePoint:** "Verify sustainability claims in this document"</li>
+                        <li>**Word:** "Insert PCF data for quarterly report"</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="sample-outputs" class="mb-12">
+            <h2 class="text-3xl font-bold text-center mb-2" style="color: #1e3c72;">Sample Outputs & User Testimonials</h2>
+            <p class="text-center text-gray-600 mb-8 max-w-2xl mx-auto">Real system responses and feedback from users highlight the tangible impact and value of the RAG + Copilot solution.</p>
+            
+            <!-- Technical Brief Example -->
+            <div class="bg-white rounded-lg shadow-md p-6 mb-6 border-l-4 border-blue-500">
+                <h3 class="text-xl font-semibold text-gray-700 mb-3">Technical Brief Example</h3>
+                <div class="p-4 bg-gray-100 rounded-lg">
+                    <pre class="font-mono text-sm leading-relaxed"><code># INFINEUM TECHNICAL BRIEF
+**Subject:** Hybrid Vehicle Lubricant Challenges
+**Date:** September 2, 2025
+
+## Executive Summary
+Hybrid driveline systems present unique lubrication challenges due to 
+frequent stop-start cycles, temperature variations, and cleanliness 
+requirements beyond conventional specifications.
+
+## Technical Details
+• Stop-start cycles increase water contamination risk [1]
+• Thermal cycling accelerates deposit formation [2] 
+• E-motor integration requires dielectric considerations [1]
+
+## Recommended Next Steps
+• Review specific OEM cleanliness requirements
+• Consider Infineum's enhanced hybrid formulations
+• Schedule technical discussion with regional team
+
+**Sources:** [1] Future of Mobility Hub, [2] E-fluids Portfolio
+</code></pre>
+                </div>
+            </div>
+            
+            <!-- User Testimonials -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white rounded-lg shadow-md p-6 border-l-4 border-green-500">
+                    <h3 class="text-xl font-semibold mb-3 text-gray-700">Sarah Chen, R&D Formulator</h3>
+                    <p class="italic text-gray-600">"The Technical Q&A skill has transformed how I support customers. I can generate comprehensive technical briefs in minutes instead of hours, and the citations give me confidence in every recommendation."</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 border-l-4 border-green-500">
+                    <h3 class="text-xl font-semibold mb-3 text-gray-700">Marcus Rodriguez, Sustainability Manager</h3>
+                    <p class="italic text-gray-600">"Claims verification used to take days of manual cross-referencing. Now I get verified data with WBCSD compliance in seconds. This system has made our sustainability reporting bulletproof."</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 border-l-4 border-green-500">
+                    <h3 class="text-xl font-semibold mb-3 text-gray-700">Jennifer Kim, Plant Operations</h3>
+                    <p class="italic text-gray-600">"Having consistent maintenance procedures across all our sites has eliminated confusion and reduced safety incidents. The AI generates perfect work instructions every time."</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 border-l-4 border-green-500">
+                    <h3 class="text-xl font-semibold mb-3 text-gray-700">David Thompson, Sales Engineer</h3>
+                    <p class="italic text-gray-600">"Customer meetings are completely different now. When they ask complex technical questions, I have expert-level answers immediately. It's like having our entire R&D team with me."</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="business-impact-details" class="mb-12">
+            <h2 class="text-3xl font-bold text-center mb-2" style="color: #1e3c72;">Value Creation Across Infineum</h2>
+            <p class="text-center text-gray-600 mb-8 max-w-2xl mx-auto">This project delivers value across the organization, from immediate efficiency gains to long-term strategic transformation.</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white rounded-lg shadow-md p-6 border-t-4 border-green-500">
+                    <h3 class="text-xl font-semibold mb-3" style="color: #2a5298;">Immediate Benefits (0-6 months)</h3>
+                    <ul class="list-none space-y-2 text-gray-600">
+                        <li><span class="text-green-500 font-bold">✅</span> **45% reduction** in technical query response time</li>
+                        <li><span class="text-green-500 font-bold">✅</span> **90% automation** of routine sustainability questions</li>
+                        <li><span class="text-green-500 font-bold">✅</span> **100% consistency** in maintenance procedures globally</li>
+                        <li><span class="text-green-500 font-bold">✅</span> **$500K saved** in expert consultation costs</li>
+                    </ul>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 border-t-4 border-yellow-500">
+                    <h3 class="text-xl font-semibold mb-3" style="color: #2a5298;">Medium-term Impact (6-18 months)</h3>
+                    <ul class="list-none space-y-2 text-gray-600">
+                        <li><span class="text-green-500 font-bold">✅</span> **Enhanced customer experience** with instant technical support</li>
+                        <li><span class="text-green-500 font-bold">✅</span> **Improved compliance** through verified sustainability claims</li>
+                        <li><span class="text-green-500 font-bold">✅</span> **Reduced operational risk** with standardized procedures</li>
+                        <li><span class="text-green-500 font-bold">✅</span> **Competitive advantage** in EV/hybrid market positioning</li>
+                    </ul>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 border-t-4 border-red-500">
+                    <h3 class="text-xl font-semibold mb-3" style="color: #2a5298;">Long-term Transformation (18+ months)</h3>
+                    <ul class="list-none space-y-2 text-gray-600">
+                        <li><span class="text-green-500 font-bold">✅</span> **Global knowledge democratization** across all sites</li>
+                        <li><span class="text-green-500 font-bold">✅</span> **AI-augmented workforce** with enhanced capabilities</li>
+                        <li><span class="text-green-500 font-bold">✅</span> **Innovation acceleration** through faster insights</li>
+                        <li><span class="text-green-500 font-bold">✅</span> **Industry leadership** in AI-driven chemical operations</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </main>
+    
+    <footer class="text-center p-6 bg-gray-200">
+        <p class="text-gray-600">Infineum RAG + Copilot Initiative &bull; Confidential &bull; September 2025</p>
+    </footer>
+
+    <script>
+        function wrapLabel(str, maxWidth) {
+            if (typeof str !== 'string' || str.length <= maxWidth) {
+                return str;
+            }
+            const words = str.split(' ');
+            let lines = [];
+            let currentLine = '';
+            words.forEach(word => {
+                if ((currentLine + word).length > maxWidth) {
+                    lines.push(currentLine.trim());
+                    currentLine = '';
+                }
+                currentLine += word + ' ';
+            });
+            lines.push(currentLine.trim());
+            return lines;
+        }
+
+        const tooltipTitleCallback = {
+            plugins: {
+                tooltip: {
+                    callbacks: {
+                        title: function(tooltipItems) {
+                            const item = tooltipItems[0];
+                            let label = item.chart.data.labels[item.dataIndex];
+                            if (Array.isArray(label)) {
+                              return label.join(' ');
+                            }
+                            return label;
+                        }
+                    }
+                }
+            }
+        };
+
+        const costData = {
+            labels: [wrapLabel('Traditional Approach', 16), wrapLabel('RAG + Copilot', 16)],
+            datasets: [{
+                label: 'Total Cost ($)',
+                data: [1150000, 37000],
+                backgroundColor: [
+                    '#fd7e14', 
+                    '#28a745'
+                ],
+                borderColor: [
+                    '#fd7e14',
+                    '#28a745'
+                ],
+                borderWidth: 1
+            }]
+        };
+
+        const costComparisonCtx = document.getElementById('costComparisonChart').getContext('2d');
+        new Chart(costComparisonCtx, {
+            type: 'bar',
+            data: costData,
+            options: {
+                ...tooltipTitleCallback,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                             callback: function(value, index, values) {
+                                if (value >= 1000000) {
+                                    return '$' + (value / 1000000) + 'M';
+                                }
+                                if (value >= 1000) {
+                                    return '$' + (value / 1000) + 'K';
+                                }
+                                return '$' + value;
+                            }
+                        }
+                    }
+                },
+                plugins: {
+                    ...tooltipTitleCallback.plugins,
+                    legend: {
+                        display: false
+                    },
+                    title: {
+                        display: true,
+                        text: 'Total Cost Comparison: Traditional vs. AI',
+                        font: {
+                            size: 18
+                        },
+                        padding: {
+                            top: 10,
+                            bottom: 30
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+streamlit
+pandas
+flask
+groq
+python-dotenv
+faiss-cpu
+chromadb
